@@ -1,5 +1,5 @@
 /* Rete prima (3 s), poi copia salvata: dati freschi con internet, app funzionante senza. */
-const C = "controllo-fans-1", F = ["./", "index.html", "style.css", "core.js", "app.js", "scan.js", "lib/v1/zxing_reader.js", "lib/v1/zxing_reader.wasm", "dati.json", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"];
+const C = "controllo-fans-2", F = ["./", "index.html", "style.css", "core.js", "app.js", "scan.js", "lib/v1/zxing_reader.js", "lib/v1/zxing_reader.wasm", "dati.json", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => e.waitUntil(caches.open(C).then(c => c.addAll(F.map(f => new Request(f, { cache: "reload" })))).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith("controllo-fans-") && x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => {

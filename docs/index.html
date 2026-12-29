@@ -23,13 +23,12 @@
   <section id="v-cerca">
     <label for="q">Nome del farmaco, principio attivo o codice AIC</label>
     <div class="campo">
-      <input id="q" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="Es. Oki, ibuprofene, 028945020" disabled>
-      <button id="pulisci" type="button" aria-label="Cancella la ricerca" hidden>✕</button>
+      <input id="q" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="Es. Oki o 028945020" disabled>
+      <button id="pulisci" type="button" aria-label="Cancella la ricerca" hidden></button>
     </div>
     <div id="scansione" hidden>
       <input id="foto" type="file" accept="image/*" capture="environment" class="nascosto">
-      <label for="foto" class="az pieno">Scansiona con una foto</label>
-      <p>Fotografa da vicino il codice a barre con la A e 9 cifre, oppure il codice quadrato.</p>
+      <label for="foto" class="az pieno" id="foto-testo">Scansiona con una foto</label>
     </div>
     <div id="esito" aria-live="polite"></div>
     <div id="lista"></div>
@@ -38,11 +37,11 @@
   <section id="v-sostanze" hidden></section>
   <section id="v-info" hidden></section>
 </main>
-<nav aria-label="Sezioni">
+<nav aria-label="Sezioni"><div>
   <button type="button" data-v="cerca" aria-current="page">Cerca</button>
   <button type="button" data-v="sostanze">Sostanze</button>
   <button type="button" data-v="info">Info</button>
-</nav>
+</div></nav>
 <noscript>Questa app ha bisogno di JavaScript.</noscript>
 <script src="core.js"></script>
 <script src="scan.js"></script>
