@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Controllo FANS</title>
+<meta name="description" content="Controlla se un farmaco contiene FANS derivati dell'acido acetico, dell'acido propionico o coxib.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; img-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#12343b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Controllo FANS">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Controllo FANS</h1>
+  <p id="stato">Carico i dati…</p>
+</header>
+<main>
+  <section id="v-cerca">
+    <label for="q">Nome del farmaco, principio attivo o codice AIC</label>
+    <div class="campo">
+      <input id="q" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="Es. Oki, ibuprofene, 028945020" disabled>
+      <button id="pulisci" type="button" aria-label="Cancella la ricerca" hidden>✕</button>
+    </div>
+    <div id="scansione" hidden>
+      <input id="foto" type="file" accept="image/*" capture="environment" class="nascosto">
+      <label for="foto" class="az pieno">Scansiona con una foto</label>
+      <p>Fotografa da vicino il codice a barre con la A e 9 cifre, oppure il codice quadrato.</p>
+    </div>
+    <div id="esito" aria-live="polite"></div>
+    <div id="lista"></div>
+  </section>
+  <section id="v-scheda" hidden></section>
+  <section id="v-sostanze" hidden></section>
+  <section id="v-info" hidden></section>
+</main>
+<nav aria-label="Sezioni">
+  <button type="button" data-v="cerca" aria-current="page">Cerca</button>
+  <button type="button" data-v="sostanze">Sostanze</button>
+  <button type="button" data-v="info">Info</button>
+</nav>
+<noscript>Questa app ha bisogno di JavaScript.</noscript>
+<script src="core.js"></script>
+<script src="scan.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
